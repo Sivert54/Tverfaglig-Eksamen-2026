@@ -1,0 +1,10 @@
+-- database: ./database.db
+
+CREATE TABLE brukere (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    navn TEXT NOT NULL,
+    epost TEXT UNIQUE
+);
+
+INSERT INTO brukere (navn, epost)
+VALUES ('Sivert Austrud', 'saustrud@icloud.com');
