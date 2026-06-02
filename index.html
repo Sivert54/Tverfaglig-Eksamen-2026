@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Produkter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Produkter</h1>
+
+  <div id="liste"></div>
+
+  <script>
+    async function hentProdukter() {
+      const respons = await fetch('/produkter');
+      const produkter = await respons.json();
+
+      let html = "";
+
+      for (let p of produkter) {
+        html += `
+          <div class="produkt">
+            <h2>${p[1]}</h2>
+            <p>${p[2]}</p>
+            <p class="pris">${p[3]} kr</p>
+          </div>
+        `;
+      }
+
+      document.getElementById("liste").innerHTML = html;
+    }
+
+    hentProdukter();
+  </script>
+
+</body>
+</html>
